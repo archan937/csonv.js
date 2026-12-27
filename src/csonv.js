@@ -114,6 +114,9 @@ Csonv = (function(undefined) {
     var types = rows.shift().csvSplit();
 
     for (var i = 0; i < rows.length; i++) {
+      if (!rows[i].trim()) {
+        continue;
+      }
       var row = rows[i].csvSplit(), object = {}, object_map = {};
 
       for (var j = 0; j < keys.length; j++) {
@@ -177,6 +180,11 @@ String.prototype.csvSplit = function(s) {
 
   var reg_exp = new RegExp(("(\\" + s + '|\\r?\\n|\\r|^)(?:"([^"]*(?:""[^"]*)*)"|([^"\\' + s + "\\r\\n]*))"), "gi");
   var str = this.trim(), row = [], m = null;
+
+  // The start-of-string alternative would match forever on empty input.
+  if (!str) {
+    return row;
+  }
 
   if (str.match(new RegExp("^\\" + s))) {
     row.push("");
